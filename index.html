@@ -1,123 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SidCup Family Golf</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sidcup Family Golf | Frontend Demo</title>
+    <meta name="description" content="An unofficial frontend project inspired by Sidcup Family Golf, featuring its driving range, adventure golf, lessons, café and events.">
+    <meta name="theme-color" content="#11130f">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sidcup Family Golf | Frontend Demo">
+    <meta property="og:description" content="A cinematic frontend demo showcasing golf facilities in Sidcup.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/AshmitSherigar/sidcupfamilygolf/main/assets/images/hero-poster.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="View across the Sidcup Family Golf driving range">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preload" as="image" href="assets/images/hero-poster.webp">
     <link rel="stylesheet" href="style.css">
+    <script defer src="assets/vendor/gsap.min.js"></script>
+    <script defer src="assets/vendor/scroll-trigger.min.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
-    
-    <div id="nav">
-        <img src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/logo-white.svg">
-        <h4>toptracer range</h4>
-        <h4>golf lessons</h4>
-        <h4>adventure golf</h4>
-        <h4>cafe</h4>
-        <h4>events</h4>
-    </div>
-    <div id="cursor"></div>
-    <div id="cursor-blur"></div>
-    <video autoplay loop muted src="video\SFG-Website-Header-Video-0823.mp4"></video>
-    <!-- <video autoplay loop muted src="https://sidcupfamilygolf.com/wp-content/uploads/2023/08/SFG-Website-Header-Video-0823.mp4"></video> -->
-    
-    <div id="main">
-        <div id="page1">
-            <h1>Eat. Drink. Play.</h1>
-            <h2>Welcome to Sidcup Family Golf!</h2>
-            <p>Sidcup Family Golf is a Toptracer driving range and crazy golf venue in Sidcup, South East London. Passionate about technology, player development and making golf fun and accessible to everyone.</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="#main" aria-label="Sidcup Family Golf demo home">
+                <span>SIDCUP</span>
+                <small>FAMILY GOLF</small>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#range">Driving Range</a>
+                <a href="#lessons">Golf Lessons</a>
+                <a href="#adventure">Adventure Golf</a>
+                <a href="#cafe">Café</a>
+                <a href="#events">Events</a>
+            </nav>
+            <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false" hidden>
+                <span>Menu</span>
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
         </div>
-        <div id="page2">
-            <div id="scroller">
-                <div id="scroller-in">
-                    <h4>toptracer range</h4>
-                    <h4>golf lessons</h4>
-                    <h4>crazy golf</h4>
-                    <h4>coffee shop</h4>
+    </header>
+    <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="menu-title">
+        <div class="menu-inner shell">
+            <div class="menu-heading">
+                <h2 id="menu-title">Explore Sidcup</h2>
+                <button class="menu-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+            </div>
+            <nav aria-label="Mobile navigation">
+                <a href="#range">Driving Range</a>
+                <a href="#lessons">Golf Lessons</a>
+                <a href="#adventure">Adventure Golf</a>
+                <a href="#cafe">Café</a>
+                <a href="#events">Events</a>
+            </nav>
+            <a class="menu-official" href="https://sidcupfamilygolf.com/">Official venue site <span aria-hidden="true">↗</span></a>
+        </div>
+    </dialog>
+    <div class="cursor-glow" aria-hidden="true" hidden></div>
+    <div class="cursor-dot" aria-hidden="true" hidden></div>
+    <main id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-heading">
+            <video class="hero-video" poster="assets/images/hero-poster.webp" muted loop playsinline preload="none"
+                data-src="assets/videos/hero-loop.mp4" aria-hidden="true"></video>
+            <div class="shell hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow">Sidcup, South East London</p>
+                    <h1 id="hero-heading"><span>Eat. Drink.</span><span class="hero-outline">Play.</span></h1>
+                    <h2>Welcome to Sidcup Family Golf!</h2>
+                    <p>Hit the driving range, take on dinosaur-themed crazy golf or unwind at the café.</p>
                 </div>
-                <div id="scroller-in">
-                    <h4>toptracer range</h4>
-                    <h4>golf lessons</h4>
-                    <h4>crazy golf</h4>
-                    <h4>coffee shop</h4>
+                <div class="hero-actions">
+                    <a class="pill primary" href="#facilities">Explore facilities <span aria-hidden="true">↓</span></a>
+                    <button class="pill motion-button" id="video-toggle" type="button" hidden>Play video</button>
                 </div>
-            
-                <div id="about-us">
-                    <img src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-about-1-300x200.jpg?strip=all&lossy=1&sharp=1&ssl=1" alt="">
-                    <div id="about-us-in">
-                        <h3>ABOUT US</h3>
-                        <pre>Home to a 46-bay, multi-tier, floodlit driving range, powered by Toptracer Range technology. 
-                            Complimented by a practice green and bunker, coffee shop and American Golf Store.
-                            There truly is something for everyone as we also boast two outdoor 18-hole dinosaur themed crazy golf courses.
-                            Please note: we are a cashless venue. The range closes at 10pm with last balls at 9pm.
-                        </pre>
+            </div>
+        </section>
+
+        <div class="marquee">
+            <div class="marquee-window">
+                <div class="marquee-track">
+                    <div class="marquee-set"><span>Driving Range</span><span>Golf Lessons</span><span>Crazy Golf</span><span>Café</span></div>
+                    <div class="marquee-set" aria-hidden="true"><span>Driving Range</span><span>Golf Lessons</span><span>Crazy Golf</span><span>Café</span></div>
+                </div>
+            </div>
+            <button class="pill motion-button" id="marquee-toggle" type="button" hidden>Pause ticker</button>
+        </div>
+
+        <section class="about shell" id="about" tabindex="-1" aria-labelledby="about-heading">
+            <div class="about-copy">
+                <h2 class="section-title" id="about-heading">About us</h2>
+                <p>Sidcup Family Golf has a 46-bay, multi-tier, floodlit driving range, a practice green and bunker, a café and an American Golf store. Its two outdoor 18-hole courses take crazy golf through a dinosaur-themed landscape.</p>
+                <p>The venue is cashless. Check the official site for opening times and last balls.</p>
+            </div>
+            <div class="about-images">
+                <figure style="--photo: url('assets/images/adventure-golf.webp')">
+                    <img data-fallback="assets/images/adventure-golf.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-about-1-300x200.jpg" width="300" height="200" loading="lazy" decoding="async" alt="Adventure golf at Sidcup">
+                </figure>
+                <figure style="--photo: url('assets/images/driving-range.webp')">
+                    <img data-fallback="assets/images/driving-range.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-about-2.jpg?w=640&amp;strip=all&amp;ssl=1" width="640" height="430" loading="lazy" decoding="async" alt="Sidcup Family Golf driving range">
+                </figure>
+            </div>
+        </section>
+
+        <section class="facilities shell" id="facilities" tabindex="-1" aria-labelledby="facilities-heading">
+            <h2 class="section-title" id="facilities-heading">Find your game</h2>
+            <div class="facility-grid">
+                <article class="facility" id="range" tabindex="-1">
+                    <div class="facility-media" style="--photo: url('assets/images/driving-range.webp')" aria-hidden="true">
+                        <img data-fallback="assets/images/driving-range.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-toptracer.jpg?w=960&amp;strip=all&amp;ssl=1" loading="lazy" decoding="async" width="960" height="640" alt="">
                     </div>
-                    <img src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-about-2.jpg?strip=all&lossy=1&sharp=1&w=384&ssl=1" alt="">
-                </div>
-
-
-                <div id="cards-container">
-                    <div class="cards" id="card1">
-                        <div id="overlay">
-                            <h4>Top RacerRange</h4>
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt, amet distinctio nemo saepe soluta commodi quas cumque qui ex quisquam.</p>
+                    <a class="facility-link" href="https://sidcupfamilygolf.com/trackman-range/" aria-label="Driving Range on the official venue site">
+                        <div>
+                            <h3>Driving Range</h3>
+                            <p>Track your shots across a 46-bay, floodlit range with targets for every level.</p>
                         </div>
+                        <span class="facility-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </article>
+                <article class="facility" id="lessons" tabindex="-1">
+                    <div class="facility-media" style="--photo: url('assets/images/golf-lessons.webp')" aria-hidden="true">
+                        <img data-fallback="assets/images/golf-lessons.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-lessons.jpg?w=960&amp;strip=all&amp;ssl=1" loading="lazy" decoding="async" width="960" height="640" alt="">
                     </div>
-                    <div class="cards" id="card2">
-                        <div id="overlay">
-                            <h4>Adventure Golf</h4>
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt, amet distinctio nemo saepe soluta commodi quas cumque qui ex quisquam.</p>
+                    <a class="facility-link" href="https://sidcupfamilygolf.com/golf-lessons/" aria-label="Golf Lessons on the official venue site">
+                        <div>
+                            <h3>Golf Lessons</h3>
+                            <p>Work on your swing with individual or group coaching, from first shots to finer technique.</p>
                         </div>
+                        <span class="facility-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </article>
+                <article class="facility" id="adventure" tabindex="-1">
+                    <div class="facility-media" style="--photo: url('assets/images/adventure-golf.webp')" aria-hidden="true">
+                        <img data-fallback="assets/images/adventure-golf.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/hero-4.jpg?w=960&amp;strip=all&amp;ssl=1" loading="lazy" decoding="async" width="960" height="640" alt="">
                     </div>
-                    <div class="cards" id="card3">
-                        <div id="overlay">
-                            <h4>Golf Lesson</h4>
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt, amet distinctio nemo saepe soluta commodi quas cumque qui ex quisquam.</p>
+                    <a class="facility-link" href="https://sidcupfamilygolf.com/mr-mulligans-dino-golf/" aria-label="Adventure Golf on the official venue site">
+                        <div>
+                            <h3>Adventure Golf</h3>
+                            <p>Putt through two outdoor 18-hole courses with dinosaurs and waterfalls.</p>
                         </div>
+                        <span class="facility-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </article>
+                <article class="facility" id="cafe" tabindex="-1">
+                    <div class="facility-media" aria-hidden="true">
+                        <img src="assets/images/cafe.webp" loading="lazy" decoding="async" width="880" height="496" alt="">
                     </div>
-                </div>
-                <div id="green-div">
-                    <img src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/dots-side.svg" alt="">
-                    <h4>Sign up for Sidcup News and Special Offers
-                        Straight to Your Inbox
-                    </h4>
-                    <img src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/dots-side.svg" alt="">
-                </div>
+                    <a class="facility-link" href="https://sidcupfamilygolf.com/coffee-shop/" aria-label="Café on the official venue site">
+                        <div>
+                            <h3>Café</h3>
+                            <p>Stop for a coffee or grab a bite between the driving range and the dinosaur courses.</p>
+                        </div>
+                        <span class="facility-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </article>
+                <article class="facility" id="events" tabindex="-1">
+                    <div class="facility-media" aria-hidden="true">
+                        <img src="assets/images/events.webp" loading="lazy" decoding="async" width="880" height="496" alt="">
+                    </div>
+                    <a class="facility-link" href="https://sidcupfamilygolf.com/events/" aria-label="Events on the official venue site">
+                        <div>
+                            <h3>Events</h3>
+                            <p>Find range competitions, birthday parties and group outings at the venue.</p>
+                        </div>
+                        <span class="facility-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <aside class="news">
+            <div class="shell news-inner">
+                <h2>Sidcup news and special offers</h2>
+                <a class="pill" href="https://sidcupfamilygolf.com/">Visit the official site <span aria-hidden="true">↗</span></a>
+            </div>
+        </aside>
+
+        <figure class="testimonial shell">
+            <blockquote>Great facilities — loads of bays in the driving range with many coloured targets to aim for and a ball tracking monitor to see if you’re getting close.</blockquote>
+            <figcaption>Visitor review via <a href="https://sidcupfamilygolf.com/">Sidcup Family Golf</a></figcaption>
+        </figure>
+
+        <section class="quick-links shell" aria-labelledby="next-heading">
+            <h2 class="section-title" id="next-heading">What are you waiting for?</h2>
+            <div class="quick-grid">
+                <a class="quick-link" href="#range" style="--photo: url('assets/images/driving-range.webp')">
+                    <img data-fallback="assets/images/driving-range.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/page-toptracer.jpg?w=640&amp;strip=all&amp;ssl=1" loading="lazy" decoding="async" width="640" height="360" alt="">
+                    <span>Driving Range <span aria-hidden="true">↑</span></span>
+                </a>
+                <a class="quick-link" href="#lessons" style="--photo: url('assets/images/golf-lessons.webp')">
+                    <img data-fallback="assets/images/golf-lessons.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/page-lessons.jpg?w=640&amp;strip=all&amp;ssl=1" loading="lazy" decoding="async" width="640" height="360" alt="">
+                    <span>Golf Lessons <span aria-hidden="true">↑</span></span>
+                </a>
+                <a class="quick-link" href="#adventure" style="--photo: url('assets/images/adventure-golf.webp')">
+                    <img data-fallback="assets/images/adventure-golf.webp" src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/page-ag.jpg?w=640&amp;strip=all&amp;ssl=1" loading="lazy" decoding="async" width="640" height="360" alt="">
+                    <span>Adventure Golf <span aria-hidden="true">↑</span></span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <div>
+                <a class="wordmark" href="#main" aria-label="Sidcup Family Golf demo home">
+                    <span>SIDCUP</span><small>FAMILY GOLF</small>
+                </a>
+                <p>Unofficial educational frontend project by Ashmit Sherigar, inspired by Sidcup Family Golf and the Sheryians Coding School tutorial.</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <a href="#about">About us</a>
+                <a href="#facilities">Facilities</a>
+                <a href="https://sidcupfamilygolf.com/">Official website ↗</a>
+                <a href="https://github.com/AshmitSherigar/sidcupfamilygolf">View source ↗</a>
+            </nav>
+            <div class="contact">
+                <h2>Venue contact</h2>
+                <address>A20, Sidcup Bypass<br>Chislehurst, Kent BR7 6RP</address>
+                <a href="tel:+442083090181">020 8309 0181</a>
+                <a href="https://sidcupfamilygolf.com/contact/">Contact and directions ↗</a>
+                <a href="https://www.instagram.com/sfg_uk/">Instagram ↗</a>
             </div>
         </div>
-        <div id="page3">
-            <p>Great facilities — loads of bays in the driving range with many coloured targets to aim for and a ball tracking monitor to see if you’re getting close.</p>
-            <img src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/quote-left.svg" id="colon1">
-            <img src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/quote-right.svg" id="colon2">
-
-        </div>
-        <div id="page4">
-            <h1>WHAT ARE YOU WAITING FOR?</h1>
-            <div class="elem">
-                <h2>TOPRACER RANGE</h2>
-                <img src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/page-toptracer.jpg?strip=all&lossy=1&sharp=1&w=1152&ssl=1" alt="">
-            </div>
-            <div class="elem">
-                <h2>GOLF LESSON</h2>
-                <img src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/page-lessons.jpg?strip=all&lossy=1&sharp=1&w=1152&ssl=1" alt="">
-            </div>
-            <div class="elem">
-                <h2>ADVENTURE GOLF</h2>
-                <img src="https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/page-ag.jpg?strip=all&lossy=1&sharp=1&w=1152&ssl=1" alt="">
-            </div>
-           
-        </div>
-        <div id="footer">
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ullam accusamus ab cum, illum id, cumque asperiores modi velit quas quae sapiente blanditiis? Quis odit reprehenderit vitae fugiat deserunt temporibus quidem!</p>
-        </div>
-    </div>
-    
-
-
-
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="script.js"></script>
+    </footer>
 </body>
 </html>
